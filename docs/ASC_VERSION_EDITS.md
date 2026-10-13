@@ -1,25 +1,15 @@
-# App Store Connect: version 1.0 page edits (NOT saved; paste if the open tab was reloaded)
+# App Store Connect: version 1.0 page edits
 
-Status 2026-10-08: these edits were made in-place in the open ASC version page but **Save was
-rejected** because the App Review contact fields (First name, Last name, Email, Phone number) are
-empty and required. Nothing on the version page was saved. Fill those four fields (personal data,
-not entered by Claude), then Save. If the tab was reloaded, re-apply the replacements below.
+Status 2026-10-12: all edits below are SAVED in App Store Connect (verified after reload).
+This file replaces the earlier "unsaved / blocked" note.
 
-## Description (app version 1.0, English U.S.)
-1. Replace
-   `every clip lands in the session gallery for instant sharing`
-   with
-   `every clip and snapshot lands in My Clips`
-2. Replace
-   `Every mode, effect, and output is free; the one optional purchase is MoshPit Pro, a single one-time unlock that saves your recordings directly to Photos.`
-   with
-   `Every glitch style, effect, and live output is free, and you can record and take snapshots for free — free recordings and snapshots carry a small MoshPit watermark and stay in the app. The one optional purchase, MoshPit Pro, is a single one-time unlock that removes the watermark and lets you export: share, save to Photos or Files, and share to social.`
-(Optional, not applied: rename modes in the "SEVEN MOSH MODES" paragraph to Smear, Burst, Pulse Burst,
-Blend, Swap Motion, Tunnel, keeping the old names in brackets.)
+- Description: watermark/export model (free recordings and snapshots are watermarked and stay in
+  the app; MoshPit Pro removes the watermark and enables export).
+- Promotional text (limit 170 chars): "A real-time datamoshing video instrument. Every mode, effect and
+  output is free; recordings carry a watermark. One optional one-time unlock removes it and enables export"
+- App Review contact fields filled; Sign-in required unchecked.
+- App Review notes: see docs/ReviewerNotes.md (exact text).
+- Version release: "Manually release this version".
 
-## App Review notes (app version 1.0)
-3. Replace the whole item 3 (from `3. Recording:` through `...photo-library-add permission is for.`) with:
-   `3. Recording: tap record, wave, tap again — the clip lands in My Clips (swipe in from the left edge) with a small "MoshPit" watermark. The shutter (camera) button adds a watermarked snapshot there too. Free clips can be viewed, played, reused as an input and deleted in the app; exporting them (Share, Save to Files/Photos, Share to Social) and watermark-free recordings and snapshots require the app's single in-app purchase (below). The photo-library-add permission is used when an unlocked user saves a recording or snapshot.`
-4. Replace `in the Output panel enable "MJPEG Server"` with `in the Record & Stream panel (left drawer) enable "Serve MJPEG Stream"`
-5. Replace `- Photo library (add): snapshots (free) and recordings (after Pro unlock).` with `- Photo library (add): saving recordings and snapshots (after the unlock).`
-6. Replace the IN-APP PURCHASE paragraph (from `IN-APP PURCHASE` through `testable with a sandbox Apple account.`) with the same paragraph as in docs/ReviewerNotes.md ("IN-APP PURCHASE" section; plain text, no backticks).
+Still open: IAP review screenshot, new build (select it on the version page), attach the IAP under
+the version's In-App Purchases section, Paid Apps Agreement, app screenshots (0 of 10 uploaded).
