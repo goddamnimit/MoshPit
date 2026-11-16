@@ -721,6 +721,7 @@ struct OutputPanel: View {
 /// redeem-code entry — see the UpgradeSheet doc comment.)
 private struct ProStatusSection: View {
     @ObservedObject var pro = ProManager.shared
+    @EnvironmentObject var app: AppModel
 
     var body: some View {
         Section("MoshPit Pro") {
@@ -729,6 +730,20 @@ private struct ProStatusSection: View {
                     .font(Theme.label)
                     .foregroundStyle(Theme.accent)
             } else {
+                // Always-visible entry to the same unlock sheet the export
+                // actions open, so the purchase is findable without first
+                // recording a clip.
+                Button {
+                    app.presentUpgrade(for: .exportOutput)
+                } label: {
+                    HStack {
+                        Text("Unlock MoshPit Pro").font(Theme.label)
+                        Spacer()
+                        Text("Remove watermark + export")
+                            .font(Theme.labelSmall)
+                            .foregroundStyle(Theme.textSecondary)
+                    }
+                }
                 Button {
                     Task { await pro.restore() }
                 } label: {
