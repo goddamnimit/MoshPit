@@ -26,16 +26,16 @@ ${block(0, 1, `<div class="h1" style="font-size:540px"><em>7</em></div><p class=
 ${block(2, 1, `<div class="h1" style="font-size:132px">Free<br>on the<br><em>App Store.</em></div><p class="sub" style="font-size:52px;margin-top:56px">For iPhone and iPad</p>`)}`;
 
 const SLIDES = {
-  r1c1: { label: "What it is", head: "Your camera,<br><em>as an instrument.</em>", sub: "Point it at your camera or any video, then smear, burst and warp what you see.", still: "hero" },
-  r1c2: { label: "Play it", head: "Drag the pad <em>to steer.</em>", sub: "Sliders and a square pad, right over the live picture.", still: "pad" },
-  r1c3: { label: "Effects", head: "Eight effects.<br><em>Mirror. Recolor.</em>", sub: "Switch them on one by one and stack them.", still: "mirror" },
-  r2c1: { label: "Glitch styles", head: "Seven styles.<br><em>One tap apart.</em>", sub: "Smear, Burst, Pulse Burst, Push, Blend, Swap Motion and Tunnel.", still: "styles" },
-  r2c2: { label: "3D view", head: "Orbit it <em>in 3D.</em>", sub: "Dots, mesh or solid, or wrapped around a shape.", still: "cube" },
-  r2c3: { label: "Live output", head: "Send it to<br><em>a bigger screen.</em>", sub: "Network video or a browser stream over your own Wi-Fi.", still: "stream", wide: true },
+  r1c1: { label: "What it is", head: "A glitch<br><em>instrument.</em>", sub: "MoshPit reads movement in your camera or video and drags the picture along with it, live.", still: "hero" },
+  r1c2: { label: "Play it", head: "Drag the pad <em>to steer.</em>", sub: "The square pad steers the glitch. Sliders tune the style over the live picture.", still: "pad" },
+  r1c3: { label: "Effects", head: "Eight effects.<br><em>Mirror. Color.</em>", sub: "Echo, time slice, weave, pixel streaks, picture tuning, mesh warp, spreadsheet look and tracker dots.", still: "mirror" },
+  r2c1: { label: "Glitch styles", head: "Seven styles.<br><em>One tap apart.</em>", sub: "Each decides how movement smears the picture and when fresh video gets back in.", still: "styles" },
+  r2c2: { label: "3D view", head: "Orbit it <em>in 3D.</em>", sub: "Bright areas push toward you. Dots, mesh or solid, on a plane, cube, sphere or torus.", still: "cube" },
+  r2c3: { label: "Live output", head: "Send it to<br><em>a bigger screen.</em>", sub: "Network video or a browser view over your own Wi-Fi, free and without a watermark.", still: "stream", wide: true },
 };
 const slideHtml = (s) => `<!doctype html><meta charset="utf-8">${css(origin, 1080, 1350)}<div class="glow" style="top:850px"></div>
 <div style="position:absolute;left:0;right:0;top:70px;padding:0 60px;text-align:center"><div class="label">${s.label}</div><h1 class="h1" style="font-size:88px;margin-top:32px">${s.head}</h1><p class="sub" style="font-size:33px;margin:26px auto 0;max-width:880px">${s.sub}</p></div>
-${photo(origin, s.still, s.wide ? "position:absolute;left:0;top:590px;width:1080px" : "position:absolute;left:50%;transform:translateX(-50%);top:450px;height:790px")}
+${photo(origin, s.still, s.wide ? "position:absolute;left:0;top:590px;width:1080px" : "position:absolute;left:50%;transform:translateX(-50%);top:505px;height:740px")}
 <div style="position:absolute;left:0;right:0;bottom:36px;display:flex;justify-content:center;align-items:center;gap:30px">${sign(origin, 40)}<span class="sub mono" style="font-size:26px">${SITE_URL}</span></div>`;
 
 try {

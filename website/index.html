@@ -9,7 +9,9 @@
   <meta name="theme-color" content="#0D0D0F" />
   <meta property="og:title" content="MoshPit: Glitch your world, live" />
   <meta property="og:description" content="A real-time datamosh instrument for iPhone and iPad." />
-  <meta property="og:image" content="img/icon.png" />
+  <meta property="og:image" content="https://moshpit-datamosh.netlify.app/img/icon.png" />
+  <meta property="og:url" content="https://moshpit-datamosh.netlify.app/" />
+  <link rel="canonical" href="https://moshpit-datamosh.netlify.app/" />
   <link rel="icon" href="img/icon-180.png" />
   <link rel="apple-touch-icon" href="img/icon-180.png" />
   <link rel="stylesheet" href="css/site.css" />
@@ -22,6 +24,7 @@
   <ul>
     <li><a href="#play">Try it</a></li>
     <li><a href="#video">Tour</a></li>
+    <li><a href="#styles">Styles</a></li>
     <li><a href="#features">Features</a></li>
     <li><a href="#price">Free &amp; Pro</a></li>
     <li><a class="store store--small" data-store href="https://apps.apple.com/us/app/moshpit-datamosh/id6788566659">Get the app</a></li>
@@ -33,7 +36,7 @@
   <div class="hero-copy">
     <p class="eyebrow"><span></span>Free on the App Store &middot; iPhone and iPad</p>
     <h1 class="glitch" data-text="Glitch your world, live.">Glitch your world, <em>live.</em></h1>
-    <p class="sub">MoshPit turns your camera or any video into real-time glitch art. Smear, burst and warp what you see, then record it.</p>
+    <p class="sub">MoshPit is a live video instrument. It glitches your camera, a video or a web stream while you play it, then lets you record it or send it to another screen.</p>
     <div class="stats">
       <div><b>7</b><small>glitch styles<br>plus Clean</small></div>
       <div><b>8</b><small>effects to<br>switch on</small></div>
@@ -85,19 +88,93 @@
   <p>Datamoshing is the melt you get when compressed video breaks. MoshPit rebuilds that effect as <strong>something you can play</strong>: it reads motion from one frame to the next and drags the old picture along with it.</p>
 </section>
 
+<section class="section" id="styles">
+  <p class="label">Glitch styles</p>
+  <h2>Seven ways to <em>break the picture</em></h2>
+  <p class="lead">A style decides how movement smears the picture and when fresh video gets back in. Switch at any time, even mid-glitch.</p>
+  <div class="grid styles">
+    <article><h3>Smear</h3><small>Also called Classic Smear</small><p>Moving parts drag into streaks while still parts freeze. No fresh picture gets in until you reset.</p><p class="pad"><b>Square pad:</b> Pushes the picture</p><button type="button" data-try="smear">Try Smear in the demo</button></article>
+    <article><h3>Burst</h3><small>Also called Bloom</small><p>Pulses let fresh picture back in wherever something is moving.</p><p class="pad"><b>Square pad:</b> Trigger and speed</p><button type="button" data-try="burst">Try Burst in the demo</button></article>
+    <article><h3>Pulse Burst</h3><small>Also called Timed Bloom</small><p>Bursts fire on a timer and lean in changing directions.</p><p class="pad"><b>Square pad:</b> Direction and lean</p><button type="button" data-try="pulse">Try Pulse Burst in the demo</button></article>
+    <article><h3>Push</h3><small>Also called Drift</small><p>Shoves the whole picture one way, like wind.</p><p class="pad"><b>Square pad:</b> Direction of the push</p><button type="button" data-try="push">Try Push in the demo</button></article>
+    <article><h3>Blend</h3><small>Also called Mix Mosh</small><p>Keeps mixing fresh picture into the smear. Low is heavy glitch, high is nearly clean.</p><p class="pad"><b>Square pad:</b> Blend and strength</p><button type="button" data-try="blend">Try Blend in the demo</button></article>
+    <article><h3>Swap Motion</h3><small>Also called Cross-Mosh</small><p>Movement from one source pushes around the pixels of another. Load two sources first.</p><p class="pad"><b>Square pad:</b> Pushes the picture</p><button type="button" data-try="swap">Try Swap Motion in the demo</button></article>
+    <article><h3>Tunnel</h3><small>Also called Feedback</small><p>The picture copies itself zoomed and twisted, making tunnels and spirals.</p><p class="pad"><b>Square pad:</b> Slides the tunnel</p><button type="button" data-try="tunnel">Try Tunnel in the demo</button></article>
+    <article><h3>Clean</h3><small>Your baseline</small><p>The picture with no glitch, so you can always get back to normal.</p><p class="pad"><b>Square pad:</b> Not used</p><button type="button" data-try="clean">Try Clean in the demo</button></article>
+  </div>
+</section>
+
 <section class="section" id="features">
-  <p class="label">What's inside</p>
-  <h2>Built to be <em>played</em></h2>
-  <div class="grid">
-    <article><i>01</i><h3>Seven glitch styles</h3><p>Smear, Burst, Pulse Burst, Push, Blend, Swap Motion and Tunnel, plus Clean. Switch mid-glitch.</p></article>
-    <article><i>02</i><h3>A pad you can steer</h3><p>Drag the square pad and tune the sliders. Chunk size goes from 4 to 32 pixels.</p></article>
-    <article><i>03</i><h3>Eight effects</h3><p>Echo Trails, Time Slice, Weave, Pixel Streaks, Picture Tuning, Mesh Warp, Spreadsheet Look and Tracker Dots. Then mirror or recolor.</p></article>
-    <article><i>04</i><h3>3D view</h3><p>Draw your glitch as dots, mesh or a solid surface, or wrap it around a cube, sphere or torus.</p></article>
-    <article><i>05</i><h3>Two sources and a mixer</h3><p>Camera or video in slots A and B, plus a hidden control slot. Fade or wipe between them.</p></article>
-    <article><i>06</i><h3>Rhythm and links</h3><p>Tap tempo and two rhythm waves, MIDI knobs, and links that let brightness or movement drive a control.</p></article>
-    <article><i>07</i><h3>Live over your Wi-Fi</h3><p>Send the picture to other screens as network video or a browser stream. Live outputs are free and clean.</p></article>
-    <article><i>08</i><h3>Record your performance</h3><p>Record video, grab a still, or record your slider moves and replay them over a different source.</p></article>
-    <article><i>09</i><h3>Learn as you go</h3><p>A “?” explains each control, and 35 guided demos show what to try.</p></article>
+  <p class="label">Everything it does</p>
+  <h2>Every feature, <em>in plain words</em></h2>
+  <p class="lead">Inside the app, a “?” beside a control explains it, and 35 guided demos show what to try.</p>
+  <div class="group" id="inputs">
+    <div class="group-head"><i>01</i><h3>Inputs and mixing</h3><p>Choose what gets glitched.</p></div>
+      <dl>
+        <div><dt>Camera</dt><dd>Front or rear camera, with pinch to zoom. Flipping cameras mid-glitch smears one view into the other.</dd></div>
+        <div><dt>Videos</dt><dd>Loop any video from your library, forwards or in reverse.</dd></div>
+        <div><dt>Web streams</dt><dd>Paste an HTTPS live stream link ending in .m3u8. Copy-protected streams will not work.</dd></div>
+        <div><dt>Two sources</dt><dd>Slots A and B hold two pictures. Crossfade between them, wipe by brightness or with a mask, and soften the edge.</dd></div>
+        <div><dt>Hidden control input</dt><dd>A third slot, MOD, never appears on screen. Its brightness and movement can drive controls.</dd></div>
+      </dl>
+  </div>
+  <div class="group" id="play">
+    <div class="group-head"><i>02</i><h3>Playing it</h3><p>Controls sit over the live picture.</p></div>
+      <dl>
+        <div><dt>Square pad</dt><dd>Drag to steer. What it controls changes with the style.</dd></div>
+        <div><dt>Sliders</dt><dd>Adjust the current style, such as Strength, Speed, Trigger or Blend. Double-tap one to put it back.</dd></div>
+        <div><dt>Chunk</dt><dd>The size of the picture blocks that move: 4, 8, 16 or 32 pixels.</dd></div>
+        <div><dt>Reset</dt><dd>Tap for a fresh frame. Hold to peek at the clean picture without losing the glitch.</dd></div>
+        <div><dt>Smart motion and Soft smear</dt><dd>Choose more accurate motion tracking, and smooth flowing smears instead of hard blocks.</dd></div>
+        <div><dt>Quality</dt><dd>Canvas size from 180p to 1080p. Lower runs lighter and looks chunkier.</dd></div>
+      </dl>
+  </div>
+  <div class="group" id="effects">
+    <div class="group-head"><i>03</i><h3>Effects</h3><p>Switch on as many as you like. The first five can be reordered.</p></div>
+      <dl>
+        <div><dt>Echo Trails</dt><dd>Ghosts of recent frames show through, chosen by brightness.</dd></div>
+        <div><dt>Time Slice</dt><dd>Different parts of the picture show different moments, so movement bends and stretches.</dd></div>
+        <div><dt>Weave</dt><dd>Threads bands of source B through the picture.</dd></div>
+        <div><dt>Pixel Streaks</dt><dd>Bright areas sort into streaks, sideways or vertical.</dd></div>
+        <div><dt>Picture Tuning</dt><dd>Brightness, contrast, color strength, color shift and midtones.</dd></div>
+        <div><dt>Mesh Warp</dt><dd>A drifting grid bends the picture, with the mesh visible if you want it.</dd></div>
+        <div><dt>Spreadsheet Look</dt><dd>Turns the picture into flat colored cells with a mock spreadsheet around them.</dd></div>
+        <div><dt>Tracker Dots</dt><dd>Decorative dots, lines and number tags that follow movement.</dd></div>
+        <div><dt>Mirror</dt><dd>Left-right, up-down or four-way symmetry.</dd></div>
+        <div><dt>Color look</dt><dd>Invert, two-tone with your choice of colors, or rainbow.</dd></div>
+      </dl>
+  </div>
+  <div class="group" id="three">
+    <div class="group-head"><i>04</i><h3>3D view</h3><p>Your live glitch becomes a shape you can move around.</p></div>
+      <dl>
+        <div><dt>Dots, mesh or solid</dt><dd>Brighter areas push toward you. Set detail, depth, dot size, glow and trails.</dd></div>
+        <div><dt>Shapes</dt><dd>Show it on a plane, cube, sphere or torus, and spin it.</dd></div>
+        <div><dt>Camera</dt><dd>Drag to orbit, pinch to zoom, or let it spin by itself.</dd></div>
+      </dl>
+  </div>
+  <div class="group" id="rhythm">
+    <div class="group-head"><i>05</i><h3>Rhythm, links and moves</h3><p>Make it move on its own.</p></div>
+      <dl>
+        <div><dt>Tap tempo</dt><dd>Tap in time with your music, or set 30 to 300 beats per minute.</dd></div>
+        <div><dt>Rhythm waves</dt><dd>Two repeating waves (smooth, on/off, triangle, ramp or random) that can follow the tempo.</dd></div>
+        <div><dt>Beat effects</dt><dd>Swap sources, invert colors or flash on the beat. A limit of 3 flashes a second is on by default.</dd></div>
+        <div><dt>Links</dt><dd>Let brightness, movement amount, movement direction or a rhythm wave move any control.</dd></div>
+        <div><dt>MIDI knobs</dt><dd>Press and hold a slider name, then turn a knob on your controller to link them.</dd></div>
+        <div><dt>Record Moves</dt><dd>Record your control changes, then replay them as a loop over any source. Saved takes stay on your device.</dd></div>
+        <div><dt>Keyboard</dt><dd>Shortcuts for styles, recording and more when a hardware keyboard is attached.</dd></div>
+      </dl>
+  </div>
+  <div class="group" id="output">
+    <div class="group-head"><i>06</i><h3>Record and stream</h3><p>Keep it, or show it somewhere else.</p></div>
+      <dl>
+        <div><dt>Record and snapshot</dt><dd>Capture video, with optional microphone sound, or save a single frame. Effects and 3D are included.</dd></div>
+        <div><dt>Video quality</dt><dd>H.264, HEVC or ProRes 4444 where your device supports it, with a choice of export size.</dd></div>
+        <div><dt>My Clips</dt><dd>Watch, delete or reload this session’s recordings as a source. Unsaved clips are gone after you close the app.</dd></div>
+        <div><dt>Share (Pro)</dt><dd>Save to Photos, use the share sheet, or export a vertical 1080 × 1920 copy for social apps.</dd></div>
+        <div><dt>Network video</dt><dd>Send the picture over your Wi-Fi to compatible VJ and streaming software.</dd></div>
+        <div><dt>Web stream</dt><dd>View it in a browser on the same Wi-Fi using the address and access key the app gives you.</dd></div>
+        <div><dt>Screen broadcast</dt><dd>Broadcast your screen to a supported app, with Clean Feed hiding the controls.</dd></div>
+      </dl>
   </div>
 </section>
 
@@ -115,8 +192,8 @@
   <p class="label">Free &amp; Pro</p>
   <h2>Free to use. <em>Unlock</em> when you're ready.</h2>
   <div class="plans">
-    <article><h3>Free</h3><ul><li>Every glitch style and effect</li><li>Live network and browser output, no watermark</li><li>Recording and stills, with a small watermark, viewable in the app</li></ul></article>
-    <article class="pro"><h3>MoshPit Pro</h3><p>One purchase. No subscription.</p><ul><li>No watermark on new recordings and stills</li><li>Save to Photos</li><li>Share and export</li></ul></article>
+    <article><h3>Free</h3><ul><li>Every glitch style, effect and input</li><li>Live network and browser output, no watermark</li><li>Recording and snapshots with a small watermark, kept in the app until you close it</li></ul></article>
+    <article class="pro"><h3>MoshPit Pro</h3><p>One purchase. No subscription.</p><ul><li>Everything in Free</li><li>No watermark on new recordings and snapshots</li><li>New captures save to Photos</li><li>Share, export and make vertical social copies</li></ul></article>
   </div>
 </section>
 

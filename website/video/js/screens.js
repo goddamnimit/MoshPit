@@ -147,8 +147,8 @@ function sheet(ctx, W, H, state) {
   };
   if (kind === 'effects') {
     EFFECTS.forEach((name, i) => toggle(y + 56 + i * 40, name, state.sheet.on?.includes(name)));
-    heading(y + 390, 'MIRROR'); chips(y + 402, ['Off', 'Left/Right', 'Up/Down', 'Quad'], state.sheet.mirror ?? 'Off');
-    heading(y + 452, 'COLOR LOOK'); chips(y + 464, ['Off', 'Invert', 'Two-tone', 'Spin'], state.sheet.color ?? 'Off');
+    heading(y + 390, 'MIRROR'); chips(y + 402, ['Off', 'Left-Right', 'Up-Down', 'Four-way'], state.sheet.mirror ?? 'Off');
+    heading(y + 452, 'COLOR LOOK'); chips(y + 464, ['Off', 'Invert', 'Two-tone', 'Rainbow'], state.sheet.color ?? 'Off');
   } else if (kind === 'threeD') {
     toggle(y + 62, '3D mode', true);
     heading(y + 120, 'DRAW AS'); chips(y + 134, ['Dots', 'Mesh', 'Solid'], state.sheet.draw);

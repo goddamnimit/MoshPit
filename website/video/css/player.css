@@ -285,3 +285,6 @@ html, body {
 
 
 .brand__url:empty { display: none; }
+
+/* Three-line feature captions: the name leads, large. */
+.copy--caption.copy--left .copy__line:first-child:not(:only-child) { margin-bottom: 8px; }

@@ -6,21 +6,21 @@ import { createType } from './type.js';
 import { clamp, easeOut, glide, span, track, window01 } from './util.js';
 
 // ── What the person is doing in the app ──────────────────────────────────
-const MODE_CHANGES = [[0, 'smear'], [14.3, 'burst'], [16.2, 'push'], [18.0, 'blend'], [19.3, 'tunnel'], [21.1, 'swap'], [23.0, 'smear'], [31.0, 'blend'], [39.0, 'smear']];
-const RESETS = [5.0, 7.9, 10.8, 14.35, 18.05, 19.35, 21.15, 22.4, 23.05, 26.0, 28.8, 31.05, 34.9, 37.0, 39.05, 41.6, 43.4];
+const MODE_CHANGES = [[0, 'smear'], [10.4, 'burst'], [13.0, 'pulse'], [15.6, 'push'], [18.2, 'blend'], [20.8, 'swap'], [23.4, 'tunnel'], [25.9, 'smear'], [31.0, 'blend'], [39.0, 'smear']];
+const RESETS = [5.0, 7.9, 10.45, 13.05, 15.65, 16.9, 18.25, 20.85, 23.45, 25.95, 27.2, 28.1, 28.9, 31.05, 34.9, 37.0, 39.05, 41.6, 43.4];
 const modeAt = (t) => MODE_CHANGES.filter(([at]) => t >= at).at(-1)[1];
-const knobAt = track([[24.4, [0.5, 0.5]], [25.0, [0.86, 0.3]], [25.7, [0.2, 0.22]], [26.4, [0.16, 0.78]], [27.0, [0.8, 0.74]], [27.5, [0.5, 0.5]]]);
-const chunkAt = (t) => (t < 27.9 ? 16 : t < 28.6 ? 4 : t < 29.4 ? 8 : t < 30.2 ? 32 : 16);
+const knobAt = track([[26.4, [0.5, 0.5]], [27.0, [0.86, 0.3]], [27.6, [0.2, 0.22]], [28.2, [0.16, 0.78]], [28.7, [0.8, 0.74]], [29.2, [0.5, 0.5]]]);
+const chunkAt = (t) => (t < 29.3 ? 16 : t < 29.8 ? 4 : t < 30.2 ? 8 : t < 30.7 ? 32 : 16);
 
 export const PHONE_SIM = {
   scene: 'stage', start: 0, resets: RESETS,
   params: (t) => {
     const knob = knobAt(t);
-    const steering = t > 24.3 && t < 27.6;
+    const steering = t > 26.3 && t < 29.3;
     return {
       mode: modeAt(t), block: chunkAt(t), gain: 1.1, mix: 0.12, rate: 2.4,
-      driftX: steering ? (knob[0] - 0.5) * 2 : modeAt(t) === 'push' ? 0.55 : 0,
-      driftY: steering ? (knob[1] - 0.5) * 2 : modeAt(t) === 'push' ? -0.35 : 0,
+      driftX: steering ? (knob[0] - 0.5) * 0.7 : modeAt(t) === 'push' ? 0.22 : 0,
+      driftY: steering ? (knob[1] - 0.5) * 0.7 : modeAt(t) === 'push' ? -0.12 : 0,
     };
   },
 };
@@ -34,26 +34,27 @@ const modeRow = (id) => 52 + ['clean', 'smear', 'burst', 'pulse', 'push', 'blend
 
 export function phoneScreen(t) {
   const screen = { sim: PHONE_SIM, mode: modeAt(t), look: {}, knob: knobAt(t), chunk: chunkAt(t), gain: 1.1 };
-  // Glitch styles: open the drawer, tap a style, it closes.
-  screen.left = Math.max(open(t, 13.4, 14.4), open(t, 15.4, 16.3), open(t, 17.2, 18.1), open(t, 20.3, 21.2));
-  screen.tap = tap(t, 14.0, 130, modeRow('burst')) ?? tap(t, 15.95, 130, modeRow('push')) ?? tap(t, 17.75, 130, modeRow('blend')) ?? tap(t, 20.85, 130, modeRow('swap')) ?? tap(t, 22.3, 52, 778);
-  if (t > 22.35 && t < 22.75) screen.pressed = 'reset';
+  // Glitch styles: open the drawer, tap the next style, it closes.
+  for (const [at, id] of MODE_CHANGES.slice(1, 7)) {
+    screen.left = Math.max(screen.left ?? 0, open(t, at - 0.85, at));
+    screen.tap ??= tap(t, at - 0.3, 130, modeRow(id));
+  }
   // The square pad and sliders.
-  screen.right = open(t, 24.0, 30.4);
-  if (t > 27.7 && t < 30.4) screen.activeRow = 'Chunk';
+  screen.right = open(t, 26.0, 30.75);
+  if (t > 29.2 && t < 30.8) screen.activeRow = 'Chunk';
   // Effects sheet, one effect after another.
   const on = [];
-  if (t >= 32.2 && t < 34.9) screen.look.sort = 0.55, on.push('Pixel Streaks');
-  if (t >= 33.2 && t < 34.9) screen.look.tracker = true, on.push('Tracker Dots');
-  if (t >= 34.2 && t < 35.3) screen.look.mesh = true, on.push('Mesh Warp');
-  const mirror = t >= 35.6 && t < 38.8;
-  const recolor = t >= 36.6 && t < 38.8;
+  if (t >= 31.9 && t < 36.8) screen.look.sort = 0.55, on.push('Pixel Streaks');
+  if (t >= 33.25 && t < 36.8) screen.look.tracker = true, on.push('Tracker Dots');
+  if (t >= 35.05 && t < 36.8) screen.look.mesh = true, on.push('Mesh Warp');
+  const mirror = t >= 36.85 && t < 38.8;
+  const recolor = t >= 37.7 && t < 38.8;
   if (mirror) screen.look.mirror = 'quad';
-  if (recolor) screen.look.color = t < 37.7 ? 'duotone' : 'invert';
-  const sheetUp = open(t, 31.5, 38.2);
+  if (recolor) screen.look.color = t < 38.35 ? 'duotone' : 'invert';
+  const sheetUp = open(t, 31.5, 38.4);
   if (sheetUp > 0.001) {
-    screen.sheet = { kind: 'effects', p: sheetUp * (t > 32.0 ? 0.62 : 1), on, mirror: mirror ? 'Quad' : 'Off', color: recolor ? (t < 37.7 ? 'Two-tone' : 'Invert') : 'Off' };
-    if (t > 35.2) screen.sheet.p = sheetUp;
+    screen.sheet = { kind: 'effects', p: sheetUp * (t > 32.0 ? 0.62 : 1), on, mirror: mirror ? 'Four-way' : 'Off', color: recolor ? (t < 38.35 ? 'Two-tone' : 'Invert') : 'Off' };
+    if (t > 36.6) screen.sheet.p = sheetUp;
   }
   // 3D view.
   if (t >= 39.4 && t < 45) {
@@ -81,11 +82,11 @@ export function filmPlan(t) {
     camera: camera(t),
     target: target(t),
     glow: { glowSize: 13 + 3 * window01(t, 52, 60.5, 1), glowX: 0 },
-    wall: { sim: HOOK_SIM, opacity: 0.4 * window01(t, -1, 5.6, 0.9) + 0.22 * window01(t, 52.0, 61, 0.8) },
+    wall: { sim: HOOK_SIM, opacity: 0.4 * window01(t, -1, 5.6, 0.9) + 0.22 * window01(t, 51.9, 61, 0.8) },
     phone: {
       pos: [-4.6 * wide, -5.5 * (1 - rise) - 0.55 * wide, 1.4 * wide],
       tilt: 0.55 * (1 - rise) + 0.02, turn: phoneTurn(t),
-      opacity: clamp(span(t, 4.8, 5.5)) * (1 - leave), sweep: t < 20 ? [6.8, 8.4] : t < 40 ? [24.0, 25.4] : [42.1, 43.5],
+      opacity: clamp(span(t, 4.8, 5.5)) * (1 - leave), sweep: t < 20 ? [6.2, 7.8] : t < 40 ? [26.2, 27.6] : [42.1, 43.5],
       screen: phoneScreen(t),
     },
     tablet: {

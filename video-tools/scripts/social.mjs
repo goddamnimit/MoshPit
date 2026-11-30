@@ -16,12 +16,12 @@ const { origin, open, film, close } = await session(8796);
 
 // ── Six feed pictures, one per feature ─────────────────────────────────────
 const FEED = [
-  { id: "1-styles", still: "styles", label: "Glitch styles", head: "Seven styles.<br><em>One tap apart.</em>", sub: "Smear, Burst, Pulse Burst, Push, Blend, Swap Motion and Tunnel. Plus Clean." },
-  { id: "2-pad", still: "pad", label: "Play it", head: "Drag to <em>steer.</em>", sub: "A square pad and sliders. Chunk size from 4 to 32 pixels." },
-  { id: "3-effects", still: "effects", label: "Effects", head: "Eight effects.<br><em>Stack them.</em>", sub: "Then mirror it, or change its colors." },
-  { id: "4-3d", still: "cube", label: "3D view", head: "Your glitch,<br><em>in 3D.</em>", sub: "Dots, mesh or solid. Plane, cube, sphere or torus." },
-  { id: "5-stream", still: "stream", wide: true, label: "Live output", head: "Send it to<br><em>a bigger screen.</em>", sub: "Network video or a browser stream over your own Wi-Fi. Free and clean, no watermark." },
-  { id: "6-free", label: "Free to use", head: "No account.<br>No ads.<br><em>No subscription.</em>", sub: "Free recordings carry a small watermark.<br>One purchase removes it and lets you save and share." },
+  { id: "1-styles", still: "styles", label: "Glitch styles", head: "Seven styles.<br><em>One tap apart.</em>", sub: "<b>Smear</b>, <b>Burst</b>, <b>Pulse Burst</b>, <b>Push</b>, <b>Blend</b>, <b>Swap Motion</b> and <b>Tunnel</b>. Each treats movement differently." },
+  { id: "2-pad", still: "pad", label: "Play it", head: "Drag to <em>steer.</em>", sub: "The square pad steers the glitch. Sliders tune the style, and Chunk sets the block size: 4 to 32 pixels." },
+  { id: "3-effects", still: "effects", label: "Effects", head: "Eight effects.<br><em>Stack them.</em>", sub: "Echo Trails, Time Slice, Weave, Pixel Streaks, Picture Tuning, Mesh Warp, Spreadsheet Look and Tracker Dots." },
+  { id: "4-3d", still: "cube", label: "3D view", head: "Your glitch,<br><em>in 3D.</em>", sub: "Bright areas push toward you. Draw it as dots, mesh or solid, on a plane, cube, sphere or torus." },
+  { id: "5-stream", still: "stream", wide: true, label: "Live output", head: "Send it to<br><em>a bigger screen.</em>", sub: "Network video for VJ and streaming software, or view it in a browser, over your own Wi-Fi. No watermark." },
+  { id: "6-free", label: "Free & Pro", head: "No account.<br>No ads.<br><em>No subscription.</em>", sub: "<b>Free:</b> every style and effect, live output, and recording with a small watermark. Clips stay in the app until you close it.<br><br><b>Pro, one purchase:</b> no watermark, save to Photos, share and export." },
 ];
 
 const feedHtml = (post) => `<!doctype html><meta charset="utf-8">${css(origin, 1080, 1350)}
@@ -51,21 +51,22 @@ const END_SECONDS = 2.5;
 // `centre` is where the crop sits across the 16:9 frame; `span` shows a wider
 // slice as a band with `foot` text underneath.
 const REELS = [
-  { id: "1-smear", from: 5.0, to: 12.8, sample: 10.5, centre: 0.715, label: "Live glitch art", head: "Glitch your world, <em>live.</em>", sub: "Moving parts smear into streaks." },
-  { id: "2-styles", from: 13.2, to: 23.9, sample: 15.85, centre: 0.715, chords: 1, label: "Glitch styles", head: "Seven styles. <em>One tap.</em>", sub: "Switch between them mid-glitch." },
-  { id: "3-steer", from: 23.9, to: 30.8, sample: 26.2, centre: 0.715, chords: 2, label: "Play it", head: "Drag to <em>steer.</em>", sub: "Chunk size from 4 to 32 pixels." },
-  { id: "4-effects", from: 31.1, to: 38.8, sample: 34.4, centre: 0.715, chords: 3, label: "Effects", head: "Stack it. <em>Mirror it.</em>", sub: "Eight effects, plus mirror and color looks." },
-  { id: "5-3d", from: 39.0, to: 44.6, sample: 43.3, centre: 0.715, chords: 1, label: "3D view", head: "Your glitch, <em>in 3D.</em>", sub: "Dots, mesh, solid or a cube." },
-  { id: "6-live", from: 44.8, to: 51.7, sample: 50.2, centre: 0.5, span: 0.74, chords: 0, label: "Record & stream", head: "Send it <em>live.</em>", foot: "Network video or a browser stream<br>over your own Wi-Fi." },
+  { id: "1-smear", from: 4.6, to: 10.4, sample: 9.6, centre: 0.715, beats: [[4.6, "Inputs", "Your camera, <em>live.</em>", "Or loop a video, or paste a web stream link."], [8.0, "Glitch style", "<em>Smear</em>", "Movement drags into streaks."]] },
+  { id: "2-styles", from: 10.0, to: 18.2, sample: 14.3, centre: 0.715, chords: 1, beats: [[10.0, "Glitch style", "<em>Burst</em>", "Movement lets fresh picture back in."], [13.0, "Glitch style", "<em>Pulse Burst</em>", "Bursts fire on a timer."], [15.6, "Glitch style", "<em>Push</em>", "Shove the picture like wind."]] },
+  { id: "3-more-styles", from: 18.2, to: 25.9, sample: 22.3, centre: 0.715, chords: 2, beats: [[18.2, "Glitch style", "<em>Blend</em>", "Mix fresh picture into the smear."], [20.8, "Glitch style", "<em>Swap Motion</em>", "One video's movement drags another."], [23.4, "Glitch style", "<em>Tunnel</em>", "The picture copies into spirals."]] },
+  { id: "4-steer", from: 25.5, to: 31.0, sample: 27.6, centre: 0.715, chords: 3, beats: [[25.5, "Play it", "<em>Square pad</em>", "Drag to steer the glitch."], [29.2, "Play it", "<em>Chunk</em>", "Block size, from 4 to 32 pixels."]] },
+  { id: "5-effects", from: 31.1, to: 38.9, sample: 34.4, centre: 0.715, beats: [[31.1, "Eight effects", "<em>Pixel Streaks</em>", "Bright areas melt into lines."], [33.25, "Eight effects", "<em>Tracker Dots</em>", "Markers follow movement."], [35.05, "Eight effects", "<em>Mesh Warp</em>", "A drifting grid bends it."], [36.85, "Finishing looks", "<em>Mirror</em>", "Left-right, up-down or four-way."], [37.7, "Finishing looks", "<em>Color</em>", "Invert, two-tone or rainbow."]] },
+  { id: "6-3d", from: 39.0, to: 44.6, sample: 43.3, centre: 0.715, chords: 1, beats: [[39.0, "3D view", "<em>Dots or mesh</em>", "Bright areas push toward you."], [42.0, "3D view", "<em>Shapes</em>", "Wrap it around a spinning cube."]] },
+  { id: "7-live", from: 44.8, to: 51.7, sample: 50.2, centre: 0.5, span: 0.74, chords: 0, beats: [[44.8, "Live output", "<em>Stream</em> it.", "", "Network video or a browser view<br>over your own Wi-Fi."], [48.6, "Record", "<em>Record</em> it.", "", "Free recordings carry a watermark.<br>Pro saves and shares without it."]] },
 ];
 
-const headerHtml = (reel, bandTop, bandHeight) => `<!doctype html><meta charset="utf-8">${css(origin, 1080, 1920)}
-<div style="position:absolute;left:0;right:0;top:${reel.span ? 270 : 120}px;padding:0 50px;text-align:center">
-  <div class="label">${reel.label}</div>
-  <h1 class="h1" style="font-size:${reel.span ? 108 : 74}px;margin-top:30px">${reel.head}</h1>
-  ${reel.sub ? `<p class="sub" style="font-size:34px;margin-top:16px">${reel.sub}</p>` : ""}
+const headerHtml = (reel, [, label, head, sub, foot], bandTop, bandHeight) => `<!doctype html><meta charset="utf-8">${css(origin, 1080, 1920)}
+<div style="position:absolute;left:0;right:0;top:${reel.span ? 270 : 104}px;padding:0 50px;text-align:center">
+  <div class="label">${label}</div>
+  <h1 class="h1" style="font-size:${reel.span ? 108 : 96}px;margin-top:28px">${head}</h1>
+  ${sub ? `<p class="sub" style="font-size:42px;margin-top:16px;color:#F4F1EE">${sub}</p>` : ""}
 </div>
-${reel.foot ? `<p class="sub" style="position:absolute;left:0;right:0;top:${bandTop + bandHeight + 60}px;text-align:center;font-size:46px">${reel.foot}</p>` : ""}`;
+${foot ? `<p class="sub" style="position:absolute;left:0;right:0;top:${bandTop + bandHeight + 60}px;text-align:center;font-size:46px;color:#F4F1EE">${foot}</p>` : ""}`;
 
 const endHtml = () => `<!doctype html><meta charset="utf-8">${css(origin, 1080, 1920)}<div class="glow" style="top:900px"></div>${blocks(1080, 1920)}
 <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
@@ -90,9 +91,14 @@ async function reels() {
     const filmHeight = even((filmWidth * 9) / 16);
     const shown = reel.span ? filmHeight : REEL.filmHeight;
     const filmTop = reel.span ? 700 : REEL.header;
-    const header = resolve(WORK, `header-${reel.id}.png`);
-    await card.setContent(headerHtml(reel, filmTop, shown), { waitUntil: "networkidle" });
-    await shoot(card, { path: header });
+    // One text card per beat, so each feature is named while it is on screen.
+    const headers = [];
+    for (const [i, beat] of reel.beats.entries()) {
+      const path = resolve(WORK, `header-${reel.id}-${i}.png`);
+      await card.setContent(headerHtml(reel, beat, filmTop, shown), { waitUntil: "networkidle" });
+      await shoot(card, { path });
+      headers.push(path);
+    }
 
     const { page, seek } = await film("/video/?capture", "mpFilm", filmWidth, filmHeight);
     // Fade the crop's edges into the header colour so there is no seam.
@@ -105,7 +111,7 @@ async function reels() {
       await seek(reel.sample);
       const raw = resolve(WORK, `reel-frame-${reel.id}.png`);
       await shoot(page, { path: raw, clip: { x, y: 0, width: REEL.width, height: Math.min(shown, filmHeight) } });
-      execFileSync("ffmpeg", ["-nostdin", "-y", "-loglevel", "error", "-i", header, "-i", raw, "-filter_complex", `overlay=0:${filmTop}`, "-frames:v", "1", resolve(folder("samples/reels"), `reel-${reel.id}.png`)]);
+      execFileSync("ffmpeg", ["-nostdin", "-y", "-loglevel", "error", "-i", headers[reel.beats.findLastIndex(([at]) => at <= reel.sample)], "-i", raw, "-filter_complex", `overlay=0:${filmTop}`, "-frames:v", "1", resolve(folder("samples/reels"), `reel-${reel.id}.png`)]);
       console.log(`reel-${reel.id} sample`);
     } else {
       const body = reel.to - reel.from;
@@ -113,15 +119,24 @@ async function reels() {
       const wav = resolve(WORK, `music-reel-${reel.id}.wav`);
       music(wav, total, { chords: reel.chords ?? 0, endCardAt: body });
       const still = (path) => ["-loop", "1", "-framerate", String(REEL.fps), "-t", String(total), "-i", path];
+      // Later beats replace the text areas (above and below the film) from their start time.
+      const bands = reel.span ? [[0, filmTop], [filmTop + shown, REEL.height - filmTop - shown]] : [[0, filmTop]];
+      let chain = `[0:v]tpad=stop_mode=clone:stop_duration=${END_SECONDS}[film];[1:v][film]overlay=0:${filmTop}[b0]`;
+      let last = "b0";
+      headers.slice(1).forEach((_, i) => {
+        const at = (reel.beats[i + 1][0] - reel.from).toFixed(2);
+        chain += `;[${i + 2}:v]split=${bands.length}${bands.map((__, k) => `[s${i}_${k}]`).join("")}`;
+        bands.forEach(([y, h], k) => {
+          chain += `;[s${i}_${k}]crop=${REEL.width}:${h}:0:${y}[c${i}_${k}];[${last}][c${i}_${k}]overlay=0:${y}:enable='gte(t,${at})'[b${i + 1}_${k}]`;
+          last = `b${i + 1}_${k}`;
+        });
+      });
+      const cardInput = headers.length + 1;
+      chain += `;[${cardInput}:v]format=rgba,fade=t=in:st=${(body - 0.4).toFixed(2)}:d=0.4:alpha=1[card];[${last}][card]overlay=0:0[v]`;
       const video = encoder(resolve(folder("reels"), `reel-${reel.id}.mp4`), {
         fps: REEL.fps,
-        inputs: [...still(header), ...still(endCard), "-i", wav],
-        args: [
-          "-filter_complex",
-          `[0:v]tpad=stop_mode=clone:stop_duration=${END_SECONDS}[film];[1:v][film]overlay=0:${filmTop}[body];` +
-          `[2:v]format=rgba,fade=t=in:st=${(body - 0.4).toFixed(2)}:d=0.4:alpha=1[card];[body][card]overlay=0:0[v]`,
-          "-map", "[v]", "-map", "3:a", "-t", String(total), "-c:a", "aac", "-b:a", "160k",
-        ],
+        inputs: [...headers.flatMap(still), ...still(endCard), "-i", wav],
+        args: ["-filter_complex", chain, "-map", "[v]", "-map", `${cardInput + 1}:a`, "-t", String(total), "-c:a", "aac", "-b:a", "160k"],
       });
       for (let i = 0; i < Math.round(body * REEL.fps); i++) {
         await seek(reel.from + i / REEL.fps);

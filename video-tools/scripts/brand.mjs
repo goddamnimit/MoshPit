@@ -6,7 +6,7 @@ export const css = (origin, width, height) => `<style>
 *{box-sizing:border-box;margin:0}
 body{width:${width}px;height:${height}px;overflow:hidden;position:relative;background:#0D0D0F;color:#F4F1EE;font-family:system-ui,-apple-system,sans-serif}
 .h1{font-weight:800;letter-spacing:-.045em;line-height:1.02}.h1 em{font-style:normal;color:#FF3B59}
-.sub{font-weight:500;color:#AAA5B1;line-height:1.4}
+.sub{font-weight:500;color:#AAA5B1;line-height:1.4}.sub b{color:#F4F1EE;font-weight:700}
 .label{display:inline-block;padding:12px 28px;border-radius:100px;border:2px solid rgba(255,59,89,.5);background:#221016;color:#FF3B59;font:600 25px 'SF Mono',Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
 .pill{display:inline-block;padding:24px 50px;border-radius:100px;background:#FF3B59;color:#fff;font-weight:700}
 .mono{font-family:'SF Mono',Menlo,monospace}.mono:empty{display:none}

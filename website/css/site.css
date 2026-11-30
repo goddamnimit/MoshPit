@@ -4,7 +4,7 @@
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body { background: var(--ink); color: var(--text); font: 16px/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; overflow-x: hidden; }
 a { color: inherit; }
 img { display: block; }
@@ -122,3 +122,19 @@ footer .fine { flex-basis: 100%; }
   .modes { grid-template-columns: 1fr 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+.lead { color: var(--dim); max-width: 620px; margin: -22px 0 34px; font-size: 1.05rem; }
+.styles article { display: flex; flex-direction: column; gap: 8px; }
+.styles h3 { margin: 0; font-size: 1.4rem; }
+.styles small { font: 0.7rem var(--mono); text-transform: uppercase; color: var(--accent); }
+.styles .pad { font-size: 0.82rem; margin-top: auto; }
+.styles .pad b { color: var(--text); font-weight: 600; }
+.group { display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: 28px; padding: 40px 0; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
+.group-head i { font: normal 700 0.8rem var(--mono); color: var(--accent); }
+.group-head h3 { font-size: 1.6rem; }
+.group-head p { color: var(--dim); font-size: 0.92rem; }
+.group dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-content: start; }
+.group dl div { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.group dt { font-weight: 700; margin-bottom: 4px; }
+.group dd { color: var(--dim); font-size: 0.88rem; line-height: 1.5; }
+@media (max-width: 760px) { .group { grid-template-columns: 1fr; gap: 16px; } }

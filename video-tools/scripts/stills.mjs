@@ -5,12 +5,12 @@ import { WEBSITE, WORK, shoot } from "./common.mjs";
 
 const PHONE = { x: 1690, y: 70, width: 780, height: 1470 };
 export const STILLS = {
-  hero: { t: 10.5, clip: PHONE },
-  styles: { t: 15.85, clip: PHONE },
+  hero: { t: 9.4, clip: PHONE },
+  styles: { t: 12.75, clip: PHONE },
   swap: { t: 22.0, clip: PHONE },
-  pad: { t: 26.2, clip: PHONE },
-  effects: { t: 34.4, clip: PHONE },
-  mirror: { t: 37.0, clip: PHONE },
+  pad: { t: 27.5, clip: PHONE },
+  effects: { t: 34.6, clip: PHONE },
+  mirror: { t: 37.9, clip: PHONE },
   cube: { t: 43.3, clip: PHONE },
   stream: { t: 50.2, clip: { x: 380, y: 130, width: 2160, height: 1130 } },
 };

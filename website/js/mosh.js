@@ -5,13 +5,13 @@
 
 export const MODES = [
   { id: 'clean', title: 'Clean', original: null, line: 'The picture, untouched.' },
-  { id: 'smear', title: 'Smear', original: 'Classic Smear', line: 'Moving parts smear into streaks. No fresh frames.' },
-  { id: 'burst', title: 'Burst', original: 'Bloom', line: 'Detail erupts where something moves.' },
-  { id: 'pulse', title: 'Pulse Burst', original: 'Timed Bloom', line: 'Bursts on their own rhythm.' },
-  { id: 'push', title: 'Push', original: 'Drift', line: 'Push the whole picture like wind.' },
-  { id: 'blend', title: 'Blend', original: 'Mix Mosh', line: 'Fresh frames mixed back into the smear.' },
-  { id: 'swap', title: 'Swap Motion', original: 'Cross-Mosh', line: 'One video’s motion drags another’s pixels.' },
-  { id: 'tunnel', title: 'Tunnel', original: 'Feedback', line: 'The picture copies itself into spirals.' },
+  { id: 'smear', title: 'Smear', original: 'Classic Smear', line: 'Moving parts drag into streaks. No fresh picture gets in.' },
+  { id: 'burst', title: 'Burst', original: 'Bloom', line: 'Pulses let fresh picture back in where something moves.' },
+  { id: 'pulse', title: 'Pulse Burst', original: 'Timed Bloom', line: 'Timed bursts that lean in changing directions.' },
+  { id: 'push', title: 'Push', original: 'Drift', line: 'Shoves the whole picture one way, like wind.' },
+  { id: 'blend', title: 'Blend', original: 'Mix Mosh', line: 'Keeps mixing fresh picture into the smear.' },
+  { id: 'swap', title: 'Swap Motion', original: 'Cross-Mosh', line: 'One source’s movement pushes another’s pixels.' },
+  { id: 'tunnel', title: 'Tunnel', original: 'Feedback', line: 'The picture copies itself into tunnels and spirals.' },
 ];
 
 export const DEFAULTS = {

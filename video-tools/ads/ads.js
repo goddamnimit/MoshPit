@@ -14,16 +14,37 @@ const every = (from, to, step) => Array.from({ length: Math.ceil((to - from) / s
 const h1 = (html, size) => `<div class="h1" style="font-size:${size}px">${html}</div>`;
 
 const RISE = sim({ resets: every(1.5, 8, 2), params: () => ({ mode: 'smear', gain: 1.2 }) });
-const STYLE_LIST = [['smear', 'Smear.'], ['burst', 'Burst.'], ['push', 'Push.'], ['blend', 'Blend.'], ['tunnel', 'Tunnel.']];
+const STYLE_LIST = [['smear', 'Smear.', 'Movement drags into streaks.'], ['burst', 'Burst.', 'Movement lets fresh picture in.'], ['push', 'Push.', 'Shove the picture like wind.'], ['blend', 'Blend.', 'Mix fresh picture into the smear.'], ['tunnel', 'Tunnel.', 'The picture copies into spirals.']];
+const line = (text) => `<div class="sub" style="font-size:46px;color:#F4F1EE">${text}</div>`;
 const styleAt = (t) => STYLE_LIST[Math.min(4, Math.floor(t / 1.5))][0];
 const STYLES = sim({
   resets: [1.5, 3, 4.5, 6, 7.5],
-  params: (t) => ({ mode: styleAt(t), gain: 1.25, rate: 3, driftX: styleAt(t) === 'push' ? 0.6 : 0, driftY: styleAt(t) === 'push' ? -0.4 : 0, mix: 0.1 }),
+  params: (t) => ({ mode: styleAt(t), gain: 1.25, rate: 3, driftX: styleAt(t) === 'push' ? 0.22 : 0, driftY: styleAt(t) === 'push' ? -0.12 : 0, mix: 0.1 }),
 });
 const knob = track([[0, [0.5, 0.5]], [1, [0.85, 0.28]], [2, [0.18, 0.2]], [3, [0.15, 0.78]], [4, [0.82, 0.76]], [5, [0.55, 0.18]], [6, [0.5, 0.5]]]);
-const STEER = sim({ resets: [2, 4, 6], params: (t) => ({ mode: 'smear', gain: 1.1, driftX: (knob(t)[0] - 0.5) * 2, driftY: (knob(t)[1] - 0.5) * 2 }) });
+const STEER = sim({ resets: every(1.2, 8, 1.2), params: (t) => ({ mode: 'smear', gain: 1.1, driftX: (knob(t)[0] - 0.5) * 0.7, driftY: (knob(t)[1] - 0.5) * 0.7 }) });
 const DEPTH = sim({ resets: every(1.5, 8, 1.5), params: () => ({ mode: 'smear', gain: 1.15 }) });
 const WALL = sim({ size: [270, 480], resets: every(2, 8, 2), params: () => ({ mode: 'smear', gain: 1.4 }) });
+
+// The overview spot: one second for each of the seven styles, from 6 s.
+const OVERVIEW_STYLES = [['smear', 'Smear', 'Movement drags into streaks.'], ['burst', 'Burst', 'Movement lets fresh picture in.'], ['pulse', 'Pulse Burst', 'Bursts fire on a timer.'], ['push', 'Push', 'Shove the picture like wind.'], ['blend', 'Blend', 'Mix fresh picture back in.'], ['swap', 'Swap Motion', 'One video’s movement drags another.'], ['tunnel', 'Tunnel', 'The picture copies into spirals.']];
+const overviewMode = (t) => (t >= 6 && t < 13 ? OVERVIEW_STYLES[Math.floor(t - 6)][0] : 'smear');
+const OVERVIEW = sim({
+  resets: [1.5, 3, 4.5, 6, 7, 8, 9, 10, 11, 12, 13, 14.4, 15.8, 17.4, 18.5, 20, 21, 22, 23, 24.5],
+  params: (t) => {
+    const mode = overviewMode(t);
+    const steer = t >= 13 && t < 15.8;
+    const k = knob(t - 13);
+    return { mode, gain: 1.25, rate: 3, mix: 0.1, driftX: steer ? (k[0] - 0.5) * 0.7 : mode === 'push' ? 0.22 : 0, driftY: steer ? (k[1] - 0.5) * 0.7 : mode === 'push' ? -0.12 : 0 };
+  },
+});
+const OVERVIEW_WIDE = sim({ size: [480, 270], resets: [23, 24.5], params: () => ({ mode: 'smear', gain: 1.25 }) });
+function beat(from, to, head, text) {
+  return [
+    { at: [from, to], y: 0.085, anim: 'punch', html: h1(head, 112) },
+    { at: [from, to], y: 0.175, anim: 'punch', html: `<div class="sub" style="font-size:40px;color:#F4F1EE">${text}</div>` },
+  ];
+}
 
 // Type cues: `at` is [in, out] in seconds, `y` the vertical centre as a share of the frame.
 const SPOTS = {
@@ -52,7 +73,10 @@ const SPOTS = {
         phone: phone(t, { pos: [0, -0.15, 0], turn: -side * (0.3 - local * 0.08), tilt: 0.04, sweep: [shot * 1.5 + 0.2, shot * 1.5 + 1.2], screen: { sim: STYLES, look: {}, chrome: false } }),
       };
     },
-    type: STYLE_LIST.map(([, word], i) => ({ at: [i * 1.5, (i + 1) * 1.5], y: 0.12, anim: 'punch', html: h1(word, 190) })),
+    type: STYLE_LIST.flatMap(([, word, what], i) => [
+      { at: [i * 1.5, (i + 1) * 1.5], y: 0.105, anim: 'punch', html: h1(word, 180) },
+      { at: [i * 1.5, (i + 1) * 1.5], y: 0.18, anim: 'punch', html: line(what) },
+    ]),
   },
   steer: {
     duration: 9,
@@ -61,8 +85,10 @@ const SPOTS = {
       phone: phone(t, { pos: [0, -0.15, 0], turn: -0.28 + 0.22 * easeInOut(clamp(t / 6.5)), tilt: 0.05, sweep: [3.0, 4.5], screen: { sim: STEER, look: {}, mode: 'smear', right: easeOut(clamp((t - 0.5) / 0.5)), knob: knob(t), gain: 1.1 } }),
     }),
     type: [
-      { at: [0.5, 3.5], y: 0.12, anim: 'punch', html: h1('Drag to <em>steer.</em>', 128) },
-      { at: [3.5, 6.5], y: 0.12, anim: 'punch', html: h1('Play it <em>live.</em>', 140) },
+      { at: [0.5, 3.5], y: 0.105, anim: 'punch', html: h1('Drag to <em>steer.</em>', 128) },
+      { at: [0.5, 3.5], y: 0.18, anim: 'punch', html: line('The square pad moves the glitch.') },
+      { at: [3.5, 6.5], y: 0.105, anim: 'punch', html: h1('Tune it <em>live.</em>', 140) },
+      { at: [3.5, 6.5], y: 0.18, anim: 'punch', html: line('Sliders sit over the picture.') },
     ],
   },
   depth: {
@@ -72,9 +98,12 @@ const SPOTS = {
       phone: phone(t, { pos: [0, -0.15, 0], turn: 0.3 - 0.45 * easeInOut(clamp(t / 7.5)), tilt: 0.03, sweep: [1.0, 2.4], screen: { sim: DEPTH, look: {}, chrome: false, view: t < 2.5 ? 'points' : t < 5 ? 'wire' : 'cube', yaw: t < 5 ? (t - 2.5) * 0.22 : (t - 3.5) * 0.65 } }),
     }),
     type: [
-      { at: [0.2, 2.5], y: 0.12, anim: 'punch', html: h1('Dots.', 190) },
-      { at: [2.5, 5], y: 0.12, anim: 'punch', html: h1('Mesh.', 190) },
-      { at: [5, 7.5], y: 0.12, anim: 'punch', html: h1('<em>Cube.</em>', 190) },
+      { at: [0.2, 2.5], y: 0.105, anim: 'punch', html: h1('Dots.', 180) },
+      { at: [0.2, 2.5], y: 0.18, anim: 'punch', html: line('Bright areas push toward you.') },
+      { at: [2.5, 5], y: 0.105, anim: 'punch', html: h1('Mesh.', 180) },
+      { at: [2.5, 5], y: 0.18, anim: 'punch', html: line('Your video as a 3D grid.') },
+      { at: [5, 7.5], y: 0.105, anim: 'punch', html: h1('<em>Cube.</em>', 180) },
+      { at: [5, 7.5], y: 0.18, anim: 'punch', html: line('Wrap it on a spinning shape.') },
     ],
   },
   honest: {
@@ -89,7 +118,43 @@ const SPOTS = {
       { at: [3, 4.5], y: 0.44, anim: 'punch', html: '<div class="h1" style="font-size:170px;color:#0D0D0F;text-shadow:none">No sub&shy;<br>scription.</div>' },
       { at: [4.5, 7], anim: 'cut', bg: '#0D0D0F' },
       { at: [4.5, 7], y: 0.42, anim: 'punch', html: h1('Free to use.<br><em>One purchase<br>for Pro.</em>', 132) },
-      { at: [5.5, 7], y: 0.64, anim: 'focus', html: '<div class="sub" style="font-size:44px">Pro removes the watermark<br>and lets you save and share.</div>' },
+      { at: [5.5, 7], y: 0.64, anim: 'focus', html: '<div class="sub" style="font-size:44px">Free recordings carry a watermark.<br>Pro removes it and lets you save and share.</div>' },
+    ],
+  },
+  // The whole app in 28 seconds, 4:5, for a Reddit post. Reads with the sound off.
+  reddit: {
+    duration: 28,
+    plan: (t) => {
+      const near = { camera: [0, 0.42, 9.2], target: [0, 0.42, 0] };
+      const view = t >= 18.5 && t < 21 ? (t < 19.4 ? 'points' : t < 20.1 ? 'wire' : 'cube') : null;
+      const screen = {
+        sim: OVERVIEW, mode: overviewMode(t), look: {}, view, yaw: (t - 19.6) * 0.7, chrome: !view && !(t >= 6 && t < 13),
+        right: t >= 13 && t < 15.8 ? easeOut(clamp((t - 13) / 0.4)) * (1 - easeOut(clamp((t - 15.4) / 0.4))) : 0,
+        knob: knob(t - 13), gain: 1.1,
+      };
+      if (t >= 15.8 && t < 18.5) {
+        screen.look = { sort: 0.55, tracker: t >= 16.6, mirror: t >= 17.5 ? 'quad' : undefined };
+      }
+      if (t >= 21 && t < 23) screen.look = { color: Math.floor((t - 21) * 2) % 2 ? 'hue' : 'duotone' };
+      if (t >= 23 && t < 25.5) {
+        const p = easeOut(clamp((t - 23) / 0.8));
+        return {
+          camera: [0, 0.5, 20.5], target: [0, 0.5, 0],
+          monitor: { pos: [0.05, 0.55 + 6 * (1 - p), -1.2], turn: -0.1, opacity: 1, screen: { sim: OVERVIEW_WIDE, look: {}, chrome: false } },
+          phone: phone(t, { pos: [-1.7, -2.25, 1.1], turn: 0.22, screen: { sim: OVERVIEW, mode: 'smear', look: {}, rec: t - 23 } }),
+        };
+      }
+      return { ...near, phone: phone(t, { pos: [0, -0.1, 0], turn: -0.2 + 0.12 * Math.sin(t * 0.45), tilt: 0.04, sweep: t < 6 ? [1.2, 2.6] : [18.8, 20.2], screen }) };
+    },
+    type: [
+      ...beat(0, 3, 'Meet <em>MoshPit.</em>', 'A live video glitch instrument for iPhone and iPad.'),
+      ...beat(3, 6, 'Feed it <em>video.</em>', 'Camera, library clips or a web stream. Two at once.'),
+      ...OVERVIEW_STYLES.map(([, name, what], i) => beat(6 + i, 7 + i, `<em>${name}</em>`, what)).flat(),
+      ...beat(13, 15.8, 'Play it <em>live.</em>', 'Steer with a square pad and sliders.'),
+      ...beat(15.8, 18.5, 'Eight <em>effects.</em>', 'Stack them, then mirror or recolor.'),
+      ...beat(18.5, 21, '3D <em>view.</em>', 'Dots, mesh, solid or wrapped on a shape.'),
+      ...beat(21, 23, 'Move to a <em>beat.</em>', 'Tap tempo, MIDI knobs, replayable moves.'),
+      ...beat(23, 25.5, 'Show it. <em>Keep it.</em>', 'Stream over Wi-Fi. Record free with a watermark;<br>one purchase removes it and unlocks saving.'),
     ],
   },
   // One frame behind the profile-grid collage: the phone stands across both rows of the middle column.

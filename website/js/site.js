@@ -53,6 +53,13 @@ function select(id) {
   resetClock = performance.now();
 }
 select('smear');
+for (const button of document.querySelectorAll('[data-try]')) {
+  button.addEventListener('click', () => {
+    select(button.dataset.try);
+    wantReset = true;
+    $('play').scrollIntoView({ block: 'center' });
+  });
+}
 
 $('chunk').addEventListener('input', (e) => { params.block = [4, 8, 16, 32][e.target.value]; $('chunkOut').value = params.block; });
 $('gain').addEventListener('input', (e) => { params.gain = Number(e.target.value); $('gainOut').value = params.gain.toFixed(1); });

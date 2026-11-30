@@ -79,8 +79,10 @@ export function createType(layer) {
         entry.shown = shown;
       }
       if (!shown) continue;
-      const { stagger, rise } = MOTION[entry.kind];
-      const leaving = easeIn(span(t, t1 - EXIT, t1));
+      // Feature captions (several lines) arrive quickly so there is time to read them.
+      const quick = entry.text.includes('|');
+      const { stagger, rise } = quick ? { stagger: 0.035, rise: 0.45 } : MOTION[entry.kind];
+      const leaving = easeIn(span(t, t1 - (quick ? 0.2 : EXIT), t1));
       entry.units.forEach((unit, i) => {
         const begin = t0 + i * stagger;
         const arriving = easeOut(span(t, begin, begin + rise));
