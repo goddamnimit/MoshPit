@@ -51,7 +51,7 @@ const END_SECONDS = 2.5;
 // `centre` is where the crop sits across the 16:9 frame; `span` shows a wider
 // slice as a band with `foot` text underneath.
 const REELS = [
-  { id: "1-smear", from: 4.6, to: 10.4, sample: 9.6, centre: 0.715, beats: [[4.6, "Inputs", "Your camera, <em>live.</em>", "Or loop a video, or paste a web stream link."], [8.0, "Glitch style", "<em>Smear</em>", "Movement drags into streaks."]] },
+  { id: "1-smear", query: "&settled", from: 4.6, to: 10.4, sample: 9.6, centre: 0.715, beats: [[4.6, "Inputs", "Your camera, <em>live.</em>", "Or loop a video, or paste a web stream link."], [8.0, "Glitch style", "<em>Smear</em>", "Movement drags into streaks."]] },
   { id: "2-styles", from: 10.0, to: 18.2, sample: 14.3, centre: 0.715, chords: 1, beats: [[10.0, "Glitch style", "<em>Burst</em>", "Movement lets fresh picture back in."], [13.0, "Glitch style", "<em>Pulse Burst</em>", "Bursts fire on a timer."], [15.6, "Glitch style", "<em>Push</em>", "Shove the picture like wind."]] },
   { id: "3-more-styles", from: 18.2, to: 25.9, sample: 22.3, centre: 0.715, chords: 2, beats: [[18.2, "Glitch style", "<em>Blend</em>", "Mix fresh picture into the smear."], [20.8, "Glitch style", "<em>Swap Motion</em>", "One video's movement drags another."], [23.4, "Glitch style", "<em>Tunnel</em>", "The picture copies into spirals."]] },
   { id: "4-steer", from: 25.5, to: 31.0, sample: 27.6, centre: 0.715, chords: 3, beats: [[25.5, "Play it", "<em>Square pad</em>", "Drag to steer the glitch."], [29.2, "Play it", "<em>Chunk</em>", "Block size, from 4 to 32 pixels."]] },
@@ -100,7 +100,7 @@ async function reels() {
       headers.push(path);
     }
 
-    const { page, seek } = await film("/video/?capture", "mpFilm", filmWidth, filmHeight);
+    const { page, seek } = await film(`/video/?capture${reel.query ?? ""}`, "mpFilm", filmWidth, filmHeight);
     // Fade the crop's edges into the header colour so there is no seam.
     const edge = `body::after{content:'';position:fixed;left:0;right:0;top:0;height:${shown}px;z-index:99999;pointer-events:none;background:linear-gradient(#0D0D0F,rgba(13,13,15,0) 130px,rgba(13,13,15,0) calc(100% - 130px),#0D0D0F)}`;
     await page.addStyleTag({ content: `.type-layer { display: none !important; } ${edge}` });

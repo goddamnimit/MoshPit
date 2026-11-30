@@ -74,8 +74,11 @@ const camera = track([
 const target = track([[44.4, [-1.42, 0, 0]], [46.2, [0, -0.85, 0]], [51.6, [0, -0.85, 0]], [53, [0, 0, 0]]]);
 const phoneTurn = track([[5.0, -0.75], [7.2, -0.22], [12.8, -0.14], [16, -0.24], [23.8, -0.12], [27, -0.26], [30.8, -0.1], [38.8, -0.22], [42, -0.1], [44.5, -0.2], [46.4, 0.34]]);
 
+// Reel crops can ask for the phone to be in place from their first frame (?settled).
+const SETTLED = new URLSearchParams(globalThis.location?.search).has('settled');
+
 export function filmPlan(t) {
-  const rise = glide(t, 4.8, 7.0);
+  const rise = SETTLED ? 1 : glide(t, 4.8, 7.0);
   const wide = glide(t, 44.6, 46.4);
   const leave = glide(t, 51.7, 52.4);
   return {
@@ -86,7 +89,7 @@ export function filmPlan(t) {
     phone: {
       pos: [-4.6 * wide, -5.5 * (1 - rise) - 0.55 * wide, 1.4 * wide],
       tilt: 0.55 * (1 - rise) + 0.02, turn: phoneTurn(t),
-      opacity: clamp(span(t, 4.8, 5.5)) * (1 - leave), sweep: t < 20 ? [6.2, 7.8] : t < 40 ? [26.2, 27.6] : [42.1, 43.5],
+      opacity: (SETTLED ? 1 : clamp(span(t, 4.8, 5.5))) * (1 - leave), sweep: t < 20 ? [6.2, 7.8] : t < 40 ? [26.2, 27.6] : [42.1, 43.5],
       screen: phoneScreen(t),
     },
     tablet: {
