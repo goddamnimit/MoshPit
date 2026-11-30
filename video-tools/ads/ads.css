@@ -1,0 +1,13 @@
+:root { --ink: #0D0D0F; --text: #F4F1EE; --dim: #AAA5B1; --accent: #FF3B59; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--ink); color: var(--text); font-family: system-ui, -apple-system, sans-serif; }
+.frame, .frame canvas, .type { position: absolute; inset: 0; width: 100%; height: 100%; }
+.type > * { position: absolute; left: 0; right: 0; text-align: center; padding: 0 70px; will-change: transform, opacity, filter; }
+.type .bg { inset: 0; padding: 0; }
+.h1 { font-weight: 800; letter-spacing: -0.045em; line-height: 1.02; text-shadow: 0 4px 40px rgba(0,0,0,0.75); }
+.h1 em { font-style: normal; color: var(--accent); }
+.sub { font-weight: 500; color: var(--dim); line-height: 1.3; text-shadow: 0 2px 20px rgba(0,0,0,0.9); }
+.icon { display: inline-block; width: 270px; height: 270px; border-radius: 60px; box-shadow: 0 0 100px rgba(255,59,89,0.5); }
+.pill { display: inline-block; padding: 28px 58px; border-radius: 100px; background: var(--accent); color: #fff; font-weight: 700; }
+.mono { font-family: 'SF Mono', Menlo, monospace; }
+.mono:empty { display: none; }

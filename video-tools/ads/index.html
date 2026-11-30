@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MoshPit ads</title>
+<link rel="stylesheet" href="ads.css">
+</head>
+<body>
+<div class="frame">
+  <canvas></canvas>
+  <div class="type"></div>
+</div>
+<script type="module">
+  import { createAd } from './ads.js';
+  const params = new URLSearchParams(location.search);
+  window.mpAd = createAd(document.querySelector('.frame'), params.get('spot') ?? 'rise');
+</script>
+</body>
+</html>

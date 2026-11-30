@@ -1,0 +1,11 @@
+{
+  "name": "moshpit-video-tools",
+  "private": "true",
+  "type": "module",
+  "scripts": {
+    "preview": "node scripts/serve.mjs",
+    "samples": "node scripts/samples.mjs",
+    "render": "node scripts/render-all.mjs"
+  },
+  "devDependencies": { "playwright": "^1.64.0" }
+}
